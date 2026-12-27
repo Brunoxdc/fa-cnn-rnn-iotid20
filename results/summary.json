@@ -1,0 +1,62 @@
+{
+  "auditoria": {
+    "filas": 625783,
+    "filas_unicas": 260852,
+    "duplicados": 364931,
+    "pct_duplicados": 0.5831590183817713,
+    "normal": 40073,
+    "ataque": 585710,
+    "pct_test_visto_en_train": 0.6453405065651051
+  },
+  "firefly": {
+    "features_seleccionadas": [
+      "Src_Port",
+      "Dst_Port",
+      "Protocol",
+      "Flow_Duration",
+      "TotLen_Bwd_Pkts",
+      "Fwd_Pkt_Len_Min",
+      "Bwd_Pkt_Len_Max",
+      "Bwd_Pkt_Len_Mean",
+      "Flow_Byts/s",
+      "Flow_Pkts/s",
+      "Flow_IAT_Std",
+      "Flow_IAT_Max",
+      "Flow_IAT_Min",
+      "Fwd_IAT_Std",
+      "Fwd_IAT_Min",
+      "Bwd_IAT_Tot",
+      "Bwd_IAT_Std",
+      "Bwd_IAT_Max",
+      "Bwd_IAT_Min",
+      "Fwd_Header_Len",
+      "Bwd_Header_Len",
+      "Pkt_Len_Max",
+      "Pkt_Len_Var",
+      "ACK_Flag_Cnt",
+      "CWE_Flag_Count",
+      "Down/Up_Ratio",
+      "Subflow_Fwd_Byts",
+      "Subflow_Bwd_Byts",
+      "Fwd_Act_Data_Pkts",
+      "Active_Min",
+      "Idle_Min"
+    ],
+    "n_seleccionadas": 31,
+    "n_total": 69,
+    "mejor_fitness": 0.9885772463768115,
+    "segundos": 30.0
+  },
+  "cnn_rnn_parametros": 3803,
+  "batch_size": 64,
+  "epocas": 10,
+  "rnn": "SimpleRNN",
+  "paper_iotid20_binario": {
+    "FA-CNN-RNN": 0.982,
+    "CNN-RNN (sin FA)": 0.942,
+    "CNN": 0.92,
+    "RNN": 0.86,
+    "FA-CNN": 0.976,
+    "FA-RNN": 0.93
+  }
+}

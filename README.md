@@ -41,8 +41,38 @@ Un IDS (sistema de detección de intrusiones) que clasifica cada flujo de red de
 ## Resultados
 
 <!-- RESULTADOS:INICIO -->
-**Pendientes de publicar.** Esta sección se completa sola con la tabla de métricas y la gráfica comparativa al ejecutar los experimentos y luego `scripts/update_readme.py`. Los porcentajes de la tabla anterior son los que reporta el paper, no los de esta réplica.
+**Auditoría de IoTID20**
+
+| Filas | Únicas | Duplicados | Normal | Ataque | Test visto en train (partición aleatoria) |
+|---|---|---|---|---|---|
+| 625,783 | 260,852 | 58.3% | 40,073 | 585,710 | 64.5% |
+
+**Firefly:** eligió 31 de 69 columnas (fitness 0.9886, 30 s).
+
+**Métricas en el conjunto de prueba** (clase positiva = ataque; batch 64, 10 épocas, SimpleRNN)
+
+| experimento | modelo | particion | n_features | accuracy | precision | recall | f1 | f1_macro | recall_normal | mcc |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | FA-CNN-RNN | aleatoria | 31 | 0.9685 | 0.9961 | 0.9702 | 0.9830 | 0.8882 | 0.9439 | 0.7886 |
+| E2 | CNN-RNN (sin FA) | aleatoria | 69 | 0.9689 | 0.9969 | 0.9698 | 0.9831 | 0.8901 | 0.9553 | 0.7935 |
+| E3 | Random Forest (FA) | aleatoria | 31 | 0.9990 | 0.9993 | 0.9996 | 0.9995 | 0.9959 | 0.9900 | 0.9919 |
+| E4 | FA-CNN-RNN | sin duplicados | 31 | 0.9659 | 0.9921 | 0.9695 | 0.9807 | 0.9166 | 0.9350 | 0.8376 |
+| E4 | Random Forest (FA) | sin duplicados | 31 | 0.9967 | 0.9981 | 0.9982 | 0.9982 | 0.9913 | 0.9840 | 0.9827 |
+
+Paper (IoTID20, binario): FA-CNN-RNN 98.2% · CNN-RNN 94.2% de accuracy.
+
+![Comparación](figures/comparacion_paper_vs_replica.png)
 <!-- RESULTADOS:FIN -->
+
+### Qué muestran
+
+- **La réplica se acerca al paper, pero no lo alcanza:** 96.9% de accuracy frente al 98.2% reportado.
+- **Firefly no mejoró el resultado:** con y sin selección de columnas la red queda en 96.9%. Lo que sí logra es usar 31 columnas en vez de 69. El paper reporta una mejora de 94.2% a 98.2%.
+- **Random Forest supera a la red** con las mismas columnas: 99.9% de accuracy y MCC de 0.99, frente a 0.79.
+- **Hay muchos duplicados, pero su efecto en la accuracy es pequeño:** el 58.3% de las filas está repetido y el 64.5% del test ya aparece en train. Aun así, sin duplicados la red baja solo de 96.9% a 96.6%.
+- **La accuracy sola engaña:** como el 93.6% de los flujos son ataques, responder siempre "ataque" ya daría 93.6%. Por eso se reportan también F1 macro, recall de la clase normal y MCC.
+
+Son resultados de una sola corrida, así que las diferencias pequeñas pueden deberse al azar. Se obtuvieron con batch 64 y 10 épocas en una CPU de 4 núcleos, con Python 3.13, TensorFlow 2.22.1 y scikit-learn 1.10.0. Las tres redes se entrenaron en paralelo, por lo que los tiempos de `results/metrics.csv` son solo referenciales.
 
 ## Cómo ejecutarlo
 
@@ -67,7 +97,7 @@ python scripts/make_synthetic.py data/sint.csv 15000
 python run_experiments.py --data data/sint.csv --fast
 ```
 
-Los números que salen con estos datos sintéticos **no** son resultados. Los guarda en `results/` y `figures/`, así que no los subas al repositorio.
+Los números que salen con estos datos sintéticos **no** son resultados. Ojo: reemplazan los archivos de `results/` y `figures/`; para recuperar los reales usa `git restore results figures`.
 
 ## Datos
 
@@ -109,8 +139,8 @@ El paper indica que el código y los datos están *"available upon request from 
 ├── scripts/                  # datos sintéticos, diagrama, README
 ├── docs/                     # diagrama del pipeline
 ├── requirements.txt
-├── results/                  # se crea al ejecutar: metrics.csv, summary.json
-└── figures/                  # se crea al ejecutar: matrices de confusión, convergencia, comparación
+├── results/                  # metrics.csv, summary.json
+└── figures/                  # matrices de confusión, convergencia, comparación
 ```
 
 ## Referencias

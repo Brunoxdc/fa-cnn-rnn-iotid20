@@ -5,6 +5,7 @@ los 308 MB reales. Los números que salen con este archivo NO son resultados.
 
     python scripts/make_synthetic.py data/synthetic_iotid20.csv 20000
 """
+import os
 import sys
 
 import numpy as np
@@ -49,6 +50,7 @@ def main(out, n):
     df["Label"] = np.where(y == 1, "Anomaly", "Normal")
     df["Cat"] = np.where(y == 1, rng.choice(CATS, n), "Normal")
     df["Sub_Cat"] = df["Cat"]
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     df.to_csv(out, index=False)
     print(f"escrito {out}: {n} filas")
 

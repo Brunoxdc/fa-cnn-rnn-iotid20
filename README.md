@@ -1,6 +1,18 @@
-# Réplica de FA-CNN-RNN para detección de intrusiones IoT (IoTID20)
+# Detección de intrusiones en redes IoT con deep learning
 
-Réplica experimental del artículo:
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-FF6F00?logo=tensorflow&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-green.svg)](LICENSE)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Brunoxdc/fa-cnn-rnn-iotid20/blob/main/notebooks/replica_FA_CNN_RNN_IoTID20.ipynb)
+
+Este proyecto detecta ataques en el tráfico de red de una casa inteligente. Reconstruye en Python el modelo **FA-CNN-RNN** de un artículo científico de 2026 y agrega controles propios para comprobar si sus métricas se sostienen: una auditoría de datos duplicados, una comparación con Random Forest y una repetición sin filas repetidas.
+
+**Contenido:** [Qué hace](#qué-hace-el-modelo) · [Experimentos](#experimentos) · [Resultados](#resultados) · [Cómo ejecutarlo](#cómo-ejecutarlo) · [Datos](#datos) · [Supuestos](#supuestos-de-la-réplica) · [Limitaciones](#limitaciones) · [Estructura](#estructura)
+
+> **In English:** Independent replication of a hybrid CNN-RNN intrusion detection model for IoT networks (IoTID20 dataset), with Firefly feature selection, a Random Forest baseline and a train/test leakage check.
+
+## Artículo replicado
 
 > Zayed, S. M., Alshathri, S., & El-Shafai, W. (2026). *Firefly Algorithm Optimized Hybrid Deep Learning Framework for Intrusion Detection in IoT Environments*. International Journal of Computational Intelligence Systems, 19, 158. https://doi.org/10.1007/s44196-026-01178-2
 
@@ -29,7 +41,7 @@ Un IDS (sistema de detección de intrusiones) que clasifica cada flujo de red de
 ## Resultados
 
 <!-- RESULTADOS:INICIO -->
-*Se llenan automáticamente al ejecutar el notebook (`scripts/update_readme.py`).*
+**Pendientes de publicar.** Esta sección se completa sola con la tabla de métricas y la gráfica comparativa al ejecutar los experimentos y luego `scripts/update_readme.py`. Los porcentajes de la tabla anterior son los que reporta el paper, no los de esta réplica.
 <!-- RESULTADOS:FIN -->
 
 ## Cómo ejecutarlo
@@ -48,7 +60,14 @@ python run_experiments.py --fast           # batch 256: ~4x más rápido, menos 
 python scripts/update_readme.py            # pega los resultados en este README
 ```
 
-Para probar el pipeline sin descargar nada: `python scripts/make_synthetic.py data/sint.csv 15000 && python run_experiments.py --data data/sint.csv --fast` (esos números **no** son resultados).
+Para probar el pipeline sin descargar el dataset:
+
+```bash
+python scripts/make_synthetic.py data/sint.csv 15000
+python run_experiments.py --data data/sint.csv --fast
+```
+
+Los números que salen con estos datos sintéticos **no** son resultados. Los guarda en `results/` y `figures/`, así que no los subas al repositorio.
 
 ## Datos
 
@@ -70,6 +89,12 @@ El paper indica que el código y los datos están *"available upon request from 
 | k de SMOTE | 5 |
 | Normalización | MinMax ajustado solo en train |
 
+## Limitaciones
+
+- Solo clasifica normal o ataque; no distingue el tipo de ataque.
+- Usa un solo dataset y una sola partición con semilla fija (42), sin validación cruzada.
+- En E4 se reutilizan las columnas que Firefly eligió en E1, antes de quitar los duplicados. Las filas se separan de nuevo, así que esa selección pudo ver filas que en E4 están en el test.
+
 ## Estructura
 
 ```
@@ -82,8 +107,10 @@ El paper indica que el código y los datos están *"available upon request from 
 │   └── evaluate.py           # métricas y gráficas
 ├── notebooks/                # notebook para Colab
 ├── scripts/                  # datos sintéticos, diagrama, README
-├── results/                  # metrics.csv, summary.json
-└── figures/                  # matrices de confusión, convergencia, comparación
+├── docs/                     # diagrama del pipeline
+├── requirements.txt
+├── results/                  # se crea al ejecutar: metrics.csv, summary.json
+└── figures/                  # se crea al ejecutar: matrices de confusión, convergencia, comparación
 ```
 
 ## Referencias
@@ -91,4 +118,6 @@ El paper indica que el código y los datos están *"available upon request from 
 - Zayed, S. M., Alshathri, S., & El-Shafai, W. (2026). Int. J. Comput. Intell. Syst., 19, 158.
 - Ullah, I., & Mahmoud, Q. H. (2020). A Scheme for Generating a Dataset for Anomalous Activity Detection in IoT Networks. Canadian AI 2020.
 
-Autor de la réplica: Bruno Castillo (Universidad de Lima). Código bajo licencia MIT.
+## Autor y licencia
+
+Autor de la réplica: Bruno Castillo (Universidad de Lima). Código bajo licencia [MIT](LICENSE). El modelo original es de Zayed, Alshathri y El-Shafai.
